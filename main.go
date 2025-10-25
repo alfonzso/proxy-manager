@@ -15,7 +15,6 @@ type Proxy struct {
 	Schema string
 	Host   string
 	Port   int
-	// Generate func() string
 }
 
 func (p Proxy) Generate() string {
@@ -26,7 +25,7 @@ type Config struct {
 	proxy Proxy
 }
 
-type Checker interface {
+type IProxyManageranager interface {
 	IsOn() bool
 	TurnOn() error
 	TurnOff() error
@@ -43,13 +42,13 @@ func (pm ProxyManager) createProxyFile(FilePath, tmplt string) error {
 	if _, err := os.Stat(filePathDir); os.IsNotExist(err) {
 		err := os.Mkdir(filePathDir, 0755)
 		if err != nil {
-			return fmt.Errorf("Cannot create folder to there: %s, err: %w", filePathDir, err)
+			return fmt.Errorf("cannot create folder to there: %s, err: %w", filePathDir, err)
 		}
 	}
 
 	err := os.WriteFile(FilePath, []byte(tmplt), 0644)
 	if err != nil {
-		return fmt.Errorf("Cannot create file to there: %s, err: %w", FilePath, err)
+		return fmt.Errorf("cannot create file to there: %s, err: %w", FilePath, err)
 	}
 
 	return nil
@@ -332,6 +331,6 @@ func main() {
 	},
 	}
 
-	Command([]Checker{apt, docker, git, nix})
+	Command([]IProxyManageranager{apt, docker, git, nix})
 
 }

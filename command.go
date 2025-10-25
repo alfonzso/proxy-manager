@@ -26,7 +26,7 @@ func (ss SString) stripMargin() string {
 	return strings.Join(splitted, "\n")
 }
 
-func getStructByName(A []Checker, B string) Checker {
+func getStructByName(A []IProxyManageranager, B string) IProxyManageranager {
 	for _, a := range A {
 
 		if strings.Contains(strings.ToLower(fmt.Sprintf("%T", a)), strings.ToLower(B)) {
@@ -43,7 +43,7 @@ type TurnOnOff struct {
 	// name *string
 }
 
-func On(to TurnOnOff, checkers []Checker) {
+func On(to TurnOnOff, checkers []IProxyManageranager) {
 	helperMsg := SString{`Usage: pm turn-on < name | [OPTIONS] >
 
 			|Args:
@@ -121,7 +121,7 @@ func On(to TurnOnOff, checkers []Checker) {
 	log.Fatal(" !!! No or wrong flag given !!! \n\n", helperMsg)
 }
 
-func Off(to TurnOnOff, checkers []Checker) {
+func Off(to TurnOnOff, checkers []IProxyManageranager) {
 	// to.flag.Parse(os.Args[2:])
 	helperMsg := SString{`Usage: pm turn-off < name | [OPTIONS] >
 
@@ -197,7 +197,7 @@ func Off(to TurnOnOff, checkers []Checker) {
 	log.Fatal(" !!! No or wrong flag given !!! \n\n", helperMsg)
 }
 
-func Command(checkers []Checker) {
+func Command(checkers []IProxyManageranager) {
 
 	status := flag.NewFlagSet("status", flag.ExitOnError)
 	turnOn := flag.NewFlagSet("turn-on", flag.ExitOnError)
