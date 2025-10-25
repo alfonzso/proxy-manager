@@ -315,21 +315,17 @@ func main() {
 		ProxyTemplate: apt,
 	},
 	}
-
 	docker := Docker{ProxyManager: ProxyManager{
 		Cfg:           cfg,
 		FilePath:      "/etc/systemd/system/docker.service.d/00_http_proxy.conf",
 		ProxyTemplate: docker,
 	},
 	}
-
 	git := Git{ProxyManager: ProxyManager{Cfg: cfg, FilePath: "", ProxyTemplate: ""}}
-
 	nix := Nix{ProxyManager: ProxyManager{Cfg: cfg,
 		FilePath:      "/run/systemd/system/nix-daemon.service.d/override.conf",
 		ProxyTemplate: nix,
-	},
-	}
+	}}
 
 	Command([]IProxyManageranager{apt, docker, git, nix})
 
