@@ -84,8 +84,7 @@ func (pm ProxyManager) runCommand(command string, cArgs ...string) ([]byte, erro
 }
 
 func (pm ProxyManager) runSystemCtlCommand(systemctlArg ...string) error {
-	app := "systemctl"
-	cmd := exec.Command(app)
+	cmd := exec.Command("/usr/bin/systemctl", systemctlArg...)
 	_, err := cmd.Output()
 
 	if err != nil {
