@@ -85,7 +85,7 @@ func (pm ProxyManager) runCommand(command string, cArgs ...string) ([]byte, erro
 
 func (pm ProxyManager) runSystemCtlCommand(systemctlArg ...string) error {
 	app := "systemctl"
-	cmd := exec.Command(app, systemctlArg...)
+	cmd := exec.Command(app)
 	_, err := cmd.Output()
 
 	if err != nil {
@@ -259,7 +259,7 @@ func (m Nix) TurnOn() error {
 		return err
 	}
 
-	err = m.runSystemCtlCommand("restart nix-daemon")
+	err = m.runSystemCtlCommand("restart", "nix-daemon")
 	if err != nil {
 		return err
 	}
@@ -281,7 +281,7 @@ func (m Nix) TurnOff() error {
 		return err
 	}
 
-	err = m.runSystemCtlCommand("restart nix-daemon")
+	err = m.runSystemCtlCommand("restart", "nix-daemon")
 	if err != nil {
 		return err
 	}
